@@ -14,29 +14,46 @@ if ( count(array_filter($arrayRutas)) == 0 ) {
     if ( count(array_filter($arrayRutas))  == 1 ) {
          // Cuando se realiza una peticion a la API registro
         if ( array_filter($arrayRutas)[1] == 'registro' ) {
-            $json = array(
-                'detalle' => 'Desde registro'
-            );
+            if (  $_SERVER['REQUEST_METHOD'] && $_SERVER['REQUEST_METHOD'] == 'POST' ) {
+                $createClient = new ClientController();
+                $createClient->cretaeClient();
+            }
 
-            echo json_encode($json, true);
+            return;
         }
 
         // Cuando se realiza una peticion a la API cursos
         if ( array_filter($arrayRutas)[1] == 'cursos' ) {
-            $json = array(
-                'detalle' => 'Desde cursos'
-            );
-
-            echo json_encode($json, true);
+            // peticiones de tipo get
+            if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'GET' ) {
+                $getCourses = new CourseController();
+                $getCourses->getCourses();
+            }   
+            // peticiones de tipo post
+            if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' ) {
+                $createCourse = new CourseController();
+                $createCourse->createCourse();
+            }
+            
+            return;
         } 
     } else {
         // cuando solo se hace una peticion para un curso en concreto
         if ( array_filter($arrayRutas)[1] == 'cursos' && is_numeric(array_filter($arrayRutas)[2])) {
-            $json = array(
-                'detalle' => 'Desde solo un curso'
-            );
+            if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'PUT' ) {
+                $updateCourse = new CourseController();
+                $updateCourse->updateCourse(array_filter($arrayRutas)[2]);
+            }   
 
-            echo json_encode($json, true);
+            if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'GET' ) {
+                $getCourse = new CourseController();
+                $getCourse->getCourse(array_filter($arrayRutas)[2]);
+            }
+
+            if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'DELETE' ) {
+                $deleteCourse = new CourseController();
+                $deleteCourse->deleteCourse(array_filter($arrayRutas)[2]);
+            }
         }
     }
 }

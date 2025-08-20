@@ -52,18 +52,32 @@ class ClientController {
         $idCliente = str_replace("$", "a", crypt($datos['nombre'].$datos['apellido'].$datos['email'], '$2a$07$afartwetsdAD52356FEDGsfhsd$'));
         $llaveSecreta =  str_replace("$", "o", crypt($datos['nombre'].$datos['apellido'].$datos['email'], '$2a$07$afartwetsdAD52356FEDGsfhsd$'));
 
-        echo json_encode($idCliente, true);
-        echo '<br>';
-        echo json_encode($llaveSecreta, true);
-        
-        return;
+        $datos['id_cliente'] = $idCliente;
+        $datos['llave_secreta'] = $llaveSecreta;
+        $datos['created_at'] = date('Y-m-d h:i:s');
+        $datos['updated_at'] = date('Y-m-d h:i:s');
 
-        $json = array(
-            'status' => 200,
-            'detalles' => 'Cliente guardado'
-        );
-        echo json_encode($json, true);
-        return;
+        $createClient = ClientModel::createClient('clientes', $datos);        
+
+        if ( $createClient == 'ok' ) {
+            $json = array(
+                'status' => 200,
+                'detalle' => 'Registro exitoso, por favor guardar las credenciales',
+                "credenciales" => array(
+                    'id_cliente' => $idCliente,
+                    'llave_secreta' => $llaveSecreta
+                )
+            );
+
+            echo json_encode($json, true);
+        } else {
+            $json = array(
+                'status' => 404,
+                'detalle' => 'Error a la hora de crear la informacion en las bases de datos',
+                'error' => json_encode($createClient, true)
+            );
+            echo json_encode($json, true);
+        }
     }
 
     public function getClient() {

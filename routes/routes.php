@@ -27,7 +27,7 @@ if ( count(array_filter($arrayRutas)) == 0 ) {
             // peticiones de tipo get
             if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'GET' ) {
                 $getCourses = new CourseController();
-                $getCourses->getCourses();
+                $getCourses->getAllCourses();
             }   
             // peticiones de tipo post
             if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' ) {

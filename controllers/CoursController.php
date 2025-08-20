@@ -9,9 +9,13 @@ class CourseController {
         echo json_encode($json, true);
     }
 
-    public function getCourses() {
+    public function getAllCourses() {
+        $coursesAll = CoursesModel::getAllCourses('cursos');
+        
         $json = array(
-            'Detalle' => 'Obteniendo todos los cursos'
+            'status' => 200,
+            'total registros' => count($coursesAll),
+            'detalle' =>  $coursesAll
         );
 
         echo json_encode($json, true);

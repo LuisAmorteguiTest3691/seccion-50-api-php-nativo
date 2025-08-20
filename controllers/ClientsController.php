@@ -1,12 +1,10 @@
 <?php
 
 class ClientController {
-    public function cretaeClient() {
-        $json = array(
-            'detalle' => 'Cliente creado'
-        );
-
-        echo json_encode($json, true);
+    public function cretaeClient($datos) {
+        echo '<pre>';
+        var_dump($datos);
+        echo '</pre>';
     }
 
     public function getClient() {

@@ -16,8 +16,8 @@ if ( count(array_filter($arrayRutas)) == 0 ) {
         if ( array_filter($arrayRutas)[1] == 'registro' ) {
             if (  $_SERVER['REQUEST_METHOD'] && $_SERVER['REQUEST_METHOD'] == 'POST' ) {
                 $datos = array(
-                    'primer_nombre' => $_POST['primer_nombre'],
-                    'primer_apellido' => $_POST['primer_apellido'],
+                    'nombre' => $_POST['primer_nombre'],
+                    'apellido' => $_POST['primer_apellido'],
                     'email' => $_POST['email']
                 );
 

@@ -3,7 +3,7 @@
 class ClientController {
     public function cretaeClient($datos) {
         // validar nombre
-        if ( isset($datos["primer_nombre"]) && !preg_match('/^[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+$/', $datos["primer_nombre"]) ) {
+        if ( isset($datos["nombre"]) && !preg_match('/^[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+$/', $datos["nombre"]) ) {
             $json = array(
                 'status' => 404,
                 'detalle' => 'Solo se permiten letras para el primer nombre del usuario' 
@@ -14,7 +14,7 @@ class ClientController {
             return;
         }
         //validar apellido
-        if ( isset($datos['primer_apellido']) && !preg_match('/^[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+$/', $datos["primer_apellido"]) ) {
+        if ( isset($datos['apellido']) && !preg_match('/^[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+$/', $datos["apellido"]) ) {
             $json = array(
                 'status' => 404,
                 'detalle' => 'Solo se permiten letras para el primer apellido del usuario'
@@ -48,6 +48,22 @@ class ClientController {
                 echo json_encode($json, true);
             }
         }
+        // credenciales de la API
+        $idCliente = str_replace("$", "a", crypt($datos['nombre'].$datos['apellido'].$datos['email'], '$2a$07$afartwetsdAD52356FEDGsfhsd$'));
+        $llaveSecreta =  str_replace("$", "o", crypt($datos['nombre'].$datos['apellido'].$datos['email'], '$2a$07$afartwetsdAD52356FEDGsfhsd$'));
+
+        echo json_encode($idCliente, true);
+        echo '<br>';
+        echo json_encode($llaveSecreta, true);
+        
+        return;
+
+        $json = array(
+            'status' => 200,
+            'detalles' => 'Cliente guardado'
+        );
+        echo json_encode($json, true);
+        return;
     }
 
     public function getClient() {

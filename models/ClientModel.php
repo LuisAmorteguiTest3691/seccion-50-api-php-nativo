@@ -9,7 +9,10 @@ class ClientModel {
 
     static public function getClients($table, $id) {
         if ( $id == null ) {
-            
+            $link = Conectar::conectar()->prepare("SELECT * FROM $table");
+            $link->execute();
+            return $link->fetchAll();
+            $link = null;
         } else {
             
         }

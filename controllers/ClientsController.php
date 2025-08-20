@@ -10,6 +10,8 @@ class ClientController {
             );
 
             echo json_encode($json, true);
+
+            return;
         }
         //validar apellido
         if ( isset($datos['primer_apellido']) && !preg_match('/^[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+$/', $datos["primer_apellido"]) ) {
@@ -19,6 +21,8 @@ class ClientController {
             );
 
             echo json_encode($json, true);
+
+            return;
         }
         //validar email
         if ( isset($datos['email']) && !preg_match('/^[^0-9][a-zA-Z0-9_]+([.][a-zA-Z0-9_]+)*[@][a-zA-Z0-9_]+([.][a-zA-Z0-9_]+)*[.][a-zA-Z]{2,4}$/', $datos['email']) ) {
@@ -28,6 +32,21 @@ class ClientController {
             );
 
             echo json_encode($json, true);
+
+            return;
+        }
+        // validar si el email existe
+        $clientes = ClientModel::getClients('clientes', $id = null);
+
+        foreach ( $clientes as $cliente ) {
+            if  ( $cliente['email'] == $datos['email'] ) {
+                $json = array(
+                    'status' => 404,
+                    'detalle' => 'El correo ya existe'
+                );
+                
+                echo json_encode($json, true);
+            }
         }
     }
 

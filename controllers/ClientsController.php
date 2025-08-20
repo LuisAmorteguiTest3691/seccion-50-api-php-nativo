@@ -2,9 +2,33 @@
 
 class ClientController {
     public function cretaeClient($datos) {
-        echo '<pre>';
-        var_dump($datos);
-        echo '</pre>';
+        // validar nombre
+        if ( isset($datos["primer_nombre"]) && !preg_match('/^[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+$/', $datos["primer_nombre"]) ) {
+            $json = array(
+                'status' => 404,
+                'detalle' => 'Solo se permiten letras para el primer nombre del usuario' 
+            );
+
+            echo json_encode($json, true);
+        }
+        //validar apellido
+        if ( isset($datos['primer_apellido']) && !preg_match('/^[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+$/', $datos["primer_apellido"]) ) {
+            $json = array(
+                'status' => 404,
+                'detalle' => 'Solo se permiten letras para el primer apellido del usuario'
+            );
+
+            echo json_encode($json, true);
+        }
+        //validar email
+        if ( isset($datos['email']) && !preg_match('/^[^0-9][a-zA-Z0-9_]+([.][a-zA-Z0-9_]+)*[@][a-zA-Z0-9_]+([.][a-zA-Z0-9_]+)*[.][a-zA-Z]{2,4}$/', $datos['email']) ) {
+            $json = array(
+                'status' => 404,
+                'detalle' => 'El corre no es valido'
+            );
+
+            echo json_encode($json, true);
+        }
     }
 
     public function getClient() {

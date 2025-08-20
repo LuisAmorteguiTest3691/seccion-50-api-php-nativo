@@ -6,7 +6,7 @@ class ControladorClientes{
 	Crear un registro
 	=============================================*/
 
-	public function create($datos){
+	public function create($datos){ 
 
 		/*=============================================
 		Validar nombre

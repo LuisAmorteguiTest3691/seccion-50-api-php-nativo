@@ -24,8 +24,18 @@ if ( count(array_filter($arrayRutas)) == 0 ) {
 
                 $createClient = new ClientController();
                 $createClient->cretaeClient($datos);
+            } else {
+                $json = array(
+                    'detalle' => 'no encontrado'
+                );
+                echo json_encode($json, true);
+                return;
             }
-
+        } else {
+            $json = array(
+                'detalle' => 'no encontrado'
+            );
+            echo json_encode($json, true);
             return;
         }
 
@@ -35,32 +45,54 @@ if ( count(array_filter($arrayRutas)) == 0 ) {
             if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'GET' ) {
                 $getCourses = new CourseController();
                 $getCourses->getAllCourses();
-            }   
-            // peticiones de tipo post
-            if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' ) {
+                return;
+            // periciones post 
+            } else if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST' ) {
                 $createCourse = new CourseController();
                 $createCourse->createCourse();
+                return;
+            } else {
+                $json = array(
+                    'detalle' => 'no encontrado'
+                );
+                echo json_encode($json, true);
+                return;
             }
-            
+        } else {
+            $json = array(
+                'detalle' => 'no encontrado'
+            );
+            echo json_encode($json, true);
             return;
-        } 
+        }
     } else {
         // cuando solo se hace una peticion para un curso en concreto
         if ( array_filter($arrayRutas)[1] == 'cursos' && is_numeric(array_filter($arrayRutas)[2])) {
             if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'PUT' ) {
                 $updateCourse = new CourseController();
                 $updateCourse->updateCourse(array_filter($arrayRutas)[2]);
-            }   
-
-            if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'GET' ) {
+                return;
+            }  else if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'GET' ) {
                 $getCourse = new CourseController();
                 $getCourse->getCourse(array_filter($arrayRutas)[2]);
-            }
-
-            if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'DELETE' ) {
+                return;
+            } else if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'DELETE' ) {
                 $deleteCourse = new CourseController();
                 $deleteCourse->deleteCourse(array_filter($arrayRutas)[2]);
+                return;
+            } else {
+                $json = array(
+                    'detalle' => 'no encontrado'
+                );
+                echo json_encode($json, true);
+                return;
             }
+        } else {
+            $json = array(
+                'detalle' => 'no encontrado'
+            );
+            echo json_encode($json, true);
+            return;
         }
     }
 }

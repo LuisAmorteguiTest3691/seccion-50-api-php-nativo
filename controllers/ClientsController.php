@@ -46,6 +46,8 @@ class ClientController {
                 );
                 
                 echo json_encode($json, true);
+
+                return;
             }
         }
         // credenciales de la API

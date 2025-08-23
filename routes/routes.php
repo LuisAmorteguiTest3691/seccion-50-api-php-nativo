@@ -2,6 +2,7 @@
 
 $arrayRutas = explode('/', $_SERVER['REQUEST_URI']);
 
+
 if ( count(array_filter($arrayRutas)) == 0 ) {
     // cuando no se realiza ninguna peticion a la API
     $json = array(
@@ -16,8 +17,8 @@ if ( count(array_filter($arrayRutas)) == 0 ) {
         if ( array_filter($arrayRutas)[1] == 'registro' ) {
             if (  $_SERVER['REQUEST_METHOD'] && $_SERVER['REQUEST_METHOD'] == 'POST' ) {
                 $datos = array(
-                    'nombre' => $_POST['primer_nombre'],
-                    'apellido' => $_POST['primer_apellido'],
+                    'nombre' => $_POST['nombre'],
+                    'apellido' => $_POST['apellido'],
                     'email' => $_POST['email']
                 );
 
@@ -31,16 +32,8 @@ if ( count(array_filter($arrayRutas)) == 0 ) {
                 echo json_encode($json, true);
                 return;
             }
-        } else {
-            $json = array(
-                'detalle' => 'no encontrado'
-            );
-            echo json_encode($json, true);
-            return;
-        }
-
         // Cuando se realiza una peticion a la API cursos
-        if ( array_filter($arrayRutas)[1] == 'cursos' ) {
+        } else if ( array_filter($arrayRutas)[1] == 'cursos' ) {
             // peticiones de tipo get
             if ( isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'GET' ) {
                 $getCourses = new CourseController();
@@ -96,3 +89,7 @@ if ( count(array_filter($arrayRutas)) == 0 ) {
         }
     }
 }
+
+
+
+

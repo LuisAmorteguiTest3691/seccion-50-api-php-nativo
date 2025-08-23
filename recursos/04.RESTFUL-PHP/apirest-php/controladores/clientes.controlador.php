@@ -53,7 +53,7 @@ class ControladorClientes{
 			$json = array(
 
 				"status"=>404,
-				"detalle"=>"Error en el campo email, coloca un email válido"
+				"detalle"=>"Error en el campo email, coloca un email válido" 
 
 			);
 

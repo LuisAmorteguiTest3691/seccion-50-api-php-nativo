@@ -1,6 +1,6 @@
 <?php 
 
-class ControladorCursos{
+class ControladorCursos{ 
 
 	/*=============================================
 	Mostrar todos los registros

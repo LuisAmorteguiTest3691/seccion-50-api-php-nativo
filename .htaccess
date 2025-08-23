@@ -1,6 +1,14 @@
 Options All -Indexes
-
 Options -MultiViews
+
 RewriteEngine On
+
+# Pasar el header de Authorization a PHP
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# Configuración para variables de autenticación básica
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^ index.php [QSA,L]

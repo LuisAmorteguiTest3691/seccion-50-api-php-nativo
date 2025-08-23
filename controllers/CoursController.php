@@ -10,15 +10,50 @@ class CourseController {
     }
 
     public function getAllCourses() {
-        $coursesAll = CoursesModel::getAllCourses('cursos');
-        
-        $json = array(
-            'status' => 200,
-            'total registros' => count($coursesAll),
-            'detalle' =>  $coursesAll
-        );
+        // clientes existentes en nuestra nase de datos
+        $clientes = ClientModel::getClients('clientes', $id = null);
+        if ( isset($_SERVER['PHP_AUTH_USER']) && isset($_SERVER['PHP_AUTH_PW']) ) {
+            foreach ( $clientes as $cliente ) {
+                if ( "Basic " . base64_encode($_SERVER['PHP_AUTH_USER'] . ":" . $_SERVER['PHP_AUTH_PW']) ==
+                     "Basic " . base64_encode($cliente['id_cliente'] . ":" . $cliente['llave_secreta']) ) {
+                    // llamamos todos los cursos
+                    $getAllCourses = ClientModel::getClients('cursos', $id = null);
 
-        echo json_encode($json, true);
+                    if ( !empty($getAllCourses) ) {
+                        $json = array(
+                            'status' => 200,
+                            'total registros' => count($getAllCourses),
+                            'detalle' => $getAllCourses
+                        );
+                        echo json_encode($json, true);
+                        return;
+                    } else {
+                        $json = array(
+                            'estatus' => 200,
+                            'total registros' => count($getAllCourses),
+                            'detalle' =>'No existen registros'
+                        );
+                        echo json_encode($json, true);
+
+                        return;
+                    }
+                } else {
+                    $json = array(
+                        'status' => 404,
+                        'detalle' => 'El token no es valido'
+                    );
+                }
+            }   
+        } else {
+            $json = array(
+                'status' => 404,
+                'detalle' => 'No esta autorizado para recibir los registros'
+            );
+        }
+
+        echo json_encode($json, true);	
+
+		return;  
     }
 
     public function updateCourse($id) {
